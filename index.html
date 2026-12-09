@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Panthera Enigma</title>
+<meta name="description" content="Um login em que a sua senha nunca sai do seu aparelho. Nem o servidor fica sabendo, e nem um computador quântico abre a conversa.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="topo">
+  <span class="marca">PANTHERA</span>
+  <span class="selo">pós-quântico</span>
+</header>
+
+<main>
+  <section class="abertura">
+    <h1>Enigma</h1>
+    <p class="lema">Um login em que a sua senha <b>nunca sai do seu aparelho</b>. Nem o servidor fica sabendo. Em vez de mandar a senha, o seu navegador resolve um enigma que só quem sabe a senha consegue resolver.</p>
+  </section>
+
+  <!-- Experimente -->
+  <section class="bloco" id="experimente">
+    <div class="abas" role="tablist">
+      <button role="tab" id="aba-criar" aria-selected="true">1. Criar conta</button>
+      <button role="tab" id="aba-entrar" aria-selected="false">2. Entrar</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <label>Usuário
+        <input id="usuario" spellcheck="false" autocapitalize="off" maxlength="40" value="ana">
+      </label>
+      <label>Senha
+        <span class="campo">
+          <input id="senha" type="password" spellcheck="false" autocapitalize="off" maxlength="64">
+          <button type="button" id="olho" class="olho">mostrar</button>
+        </span>
+      </label>
+      <button type="submit" id="enviar" class="botao">Criar conta</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+
+    <div id="guardado" class="guardado" hidden>
+      <h3>O que o servidor guardou</h3>
+      <p class="apagado">Nada disso é a sua senha. É um cadeado feito a partir dela: abre a porta para quem tem a senha, mas não devolve a senha a quem o rouba.</p>
+      <dl class="ficha" id="ficha-guardado"></dl>
+    </div>
+
+    <ol id="conversa" class="conversa" hidden></ol>
+    <p id="resultado" class="resultado" hidden></p>
+  </section>
+
+  <!-- Atacantes -->
+  <section class="bloco" id="atacantes">
+    <h2>Agora, tente roubar</h2>
+    <p class="apagado" id="atacantes-aviso">Crie uma conta e entre nela primeiro. Os atacantes trabalham em cima da conversa que você acabou de ter.</p>
+
+    <div class="cartas">
+      <article class="carta" id="carta-espiao">
+        <h3><span class="num">1</span> O espião na rede</h3>
+        <p>Gravou cada byte da conversa. Hoje ou daqui a dez anos, com um computador quântico, tanto faz: o que ele tem é isto.</p>
+        <div class="captura"><span id="espiao-bytes">0</span> bytes capturados em <span id="espiao-msgs">0</span> mensagens</div>
+        <details class="comparacao">
+          <summary>E num login comum, o que ele veria?</summary>
+          <p class="apagado">Num login comum a senha viaja dentro do cadeado do HTTPS, que um computador quântico abriria. Quem guardou a gravação veria:</p>
+          <code id="login-comum"></code>
+        </details>
+        <button class="botao-sec" id="btn-espiao" disabled>Tentar adivinhar a senha</button>
+        <ul class="tentativas" id="espiao-saida"></ul>
+        <p class="conclusao" id="espiao-conclusao" hidden></p>
+      </article>
+
+      <article class="carta" id="carta-invasor">
+        <h3><span class="num">2</span> O invasor do servidor</h3>
+        <p>Copiou o banco inteiro. Tem o seu cadeado, mas não a sua senha. Ele pode tentar duas coisas.</p>
+        <button class="botao-sec" id="btn-intruso" disabled>Entrar só com o que roubou</button>
+        <p class="conclusao" id="intruso-conclusao" hidden></p>
+        <button class="botao-sec" id="btn-invasor" disabled>Adivinhar a senha a partir do cadeado</button>
+        <div class="medidor" id="invasor-medidor" hidden>
+          <span id="invasor-palpite"></span>
+          <span><b id="invasor-n">0</b> palpites · <b id="invasor-taxa">0</b> por segundo</span>
+        </div>
+        <p class="conclusao" id="invasor-conclusao" hidden></p>
+      </article>
+
+      <article class="carta" id="carta-falso">
+        <h3><span class="num">3</span> O site falso</h3>
+        <p>Uma cópia perfeita da página, num endereço parecido. Você digita a senha nele, sem perceber.</p>
+        <button class="botao-sec" id="btn-falso" disabled>Cair no golpe</button>
+        <ol class="conversa mini" id="falso-conversa" hidden></ol>
+        <p class="conclusao" id="falso-conclusao" hidden></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="bloco" id="como">
+    <h2>Como funciona, sem matemática</h2>
+    <ol class="passos-simples">
+      <li><b>No cadastro</b>, o seu navegador transforma a senha num cadeado e manda só o cadeado. A senha fica com você.</li>
+      <li><b>No login</b>, o seu navegador cria um enigma novo, embaralhado com a senha, e manda para o servidor.</li>
+      <li><b>O servidor</b> usa o cadeado para desembaralhar o enigma e devolve uma resposta. Se ele não for o servidor verdadeiro, a resposta não fecha, e o seu navegador para ali.</li>
+      <li><b>Por fim</b>, o seu navegador assina a conversa com uma chave que só a senha refaz. O servidor confere a assinatura com o cadeado, e você entra.</li>
+    </ol>
+    <p>Os enigmas e as assinaturas usam criptografia pós-quântica, que foi feita para continuar de pé mesmo diante de um computador quântico.</p>
+    <details class="detalhes">
+      <summary>Para quem quer os detalhes</summary>
+      <ul>
+        <li><b>Senha para semente:</b> Argon2id, 64 MiB e 3 passadas, com sal por usuário. Da semente saem, por HKDF, o segredo <code>w</code> e a semente da chave de assinatura.</li>
+        <li><b>Cadeado:</b> o servidor guarda <code>w</code> e a chave pública ML-DSA-65 (FIPS 204) derivada da semente.</li>
+        <li><b>Enigma:</b> um par ML-KEM-768 (FIPS 203) novo a cada login. A parte <code>t</code> da chave pública vai somada, coeficiente a coeficiente em Z<sub>3329</sub>, a uma máscara tirada de SHAKE256(<code>w</code>, desafio, ρ). Desmascarar com qualquer palpite dá uma chave de aparência válida, e é isso que impede o espião de testar senhas.</li>
+        <li><b>Resposta:</b> o servidor encapsula um segredo para a chave desmascarada e prova, com HMAC, que conhecia <code>w</code>. As chaves saem de HKDF sobre o segredo, <code>w</code> e a transcrição (SHA3-256).</li>
+        <li><b>Prova final:</b> a assinatura ML-DSA da transcrição vai cifrada com AES-256-GCM, para que o espião não a use contra palpites. Quem tem só <code>w</code> não consegue assinar.</li>
+        <li><b>Usuário inexistente</b> recebe um sal falso estável, e a conversa falha do mesmo jeito que com a senha errada.</li>
+        <li><b>Limites:</b> é um protocolo experimental, feito para estudo e sem auditoria. Quem rouba o banco ainda pode adivinhar senhas fracas, um Argon2id por palpite. O sal é público antes do login, o que permite preparar palpites com antecedência; o OPAQUE resolve isso com uma etapa que ainda não tem versão pós-quântica prática.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>Tudo roda no seu navegador. A página não abre conexão nenhuma depois de carregada. <a href="https://github.com/marianabsctba/Panthera_Enigma">Código aberto</a></span>
+  <div class="assinatura">Powered by<b>Mariana BS</b></div>
+</footer>
+</body>
+</html>

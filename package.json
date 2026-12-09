@@ -1,0 +1,16 @@
+{
+  "name": "panthera-enigma",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "node ferramentas/montar-vendor.js",
+    "teste": "node ferramentas/testar.js",
+    "servir": "node ferramentas/servir.js"
+  },
+  "devDependencies": {
+    "@noble/ciphers": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
+    "esbuild": "^0.28.2"
+  }
+}
